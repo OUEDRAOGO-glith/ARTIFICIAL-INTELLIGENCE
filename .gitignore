@@ -1,0 +1,22 @@
+# Ignore virtual environment folder
+venv/
+
+# Virtual environments
+.venv/
+env/
+bin/
+lib/
+share/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDEs
+.vscode/
+.idea/
+
+# Data and large files (optional, but good practice)
+*.log
+.ipynb_checkpoints/

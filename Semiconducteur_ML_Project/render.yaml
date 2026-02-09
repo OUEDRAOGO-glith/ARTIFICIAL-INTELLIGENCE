@@ -1,0 +1,32 @@
+# Configuration pour déploiement sur Render.com (gratuit)
+# https://render.com/
+
+services:
+  # API FastAPI
+  - type: web
+    name: semiconductor-ml-api
+    env: python
+    region: frankfurt  # ou oregon, singapore, etc.
+    plan: free  # ou starter, standard
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn src.api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.0
+      - key: ENVIRONMENT
+        value: production
+      - key: LOG_LEVEL
+        value: info
+
+  # Dashboard Streamlit (optionnel - nécessite un service séparé)
+  - type: web
+    name: semiconductor-ml-dashboard
+    env: python
+    region: frankfurt
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run dashboard_final.py --server.port $PORT --server.address 0.0.0.0
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.0
